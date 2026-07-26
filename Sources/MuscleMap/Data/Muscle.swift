@@ -203,4 +203,17 @@ enum BodySlug: String, CaseIterable {
         default: return Muscle(rawValue: rawValue)
         }
     }
+
+    /// throttle.3: body regions that are anatomy, NOT trainable muscle groups.
+    /// On a muscle-load map these render as plain body outline (skin) rather
+    /// than as heat-colorable muscle segments — feet, hands, head, knees, and
+    /// ankles are not muscles you load.
+    var isNonMuscle: Bool {
+        switch self {
+        case .hair, .head, .feet, .hands, .knees, .ankles:
+            return true
+        default:
+            return false
+        }
+    }
 }

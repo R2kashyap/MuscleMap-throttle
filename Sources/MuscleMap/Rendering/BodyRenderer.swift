@@ -254,7 +254,10 @@ struct BodyRenderer {
         if slug == .hair {
             return .color(style.hairColor)
         }
-        if slug == .head {
+        // throttle.3: non-muscle regions (head, feet, hands, knees, ankles)
+        // render as plain body outline (skin) — never heat-colored or selected,
+        // so a muscle-load map doesn't segment them as trainable muscles.
+        if slug.isNonMuscle {
             return .color(style.headColor)
         }
         if isSelected {
